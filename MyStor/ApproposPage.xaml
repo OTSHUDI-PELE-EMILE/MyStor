@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyStor.ApproposPage"
+            
+  
+             Title="À Propos"
+             BackgroundColor="#F5F5F5">
+
+        <ScrollView>
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+              Padding="20"
+              RowSpacing="20">
+
+                <!-- En-tête -->
+                <Frame Grid.Row="0"
+                   BackgroundColor="#008080"
+                   CornerRadius="15"
+                   Padding="30"
+                   HasShadow="True"
+                   BorderColor="#004D4D">
+
+                    <StackLayout Spacing="10"
+                             HorizontalOptions="Center">                     
+
+                        <Label Text="MyStor"
+                           TextColor="White"
+                           FontSize="32"
+                                 FontFamily="Frunch"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                        <Label Text="Système de Gestion de Stock Intelligent"
+                           TextColor="#B2EBF2"
+                           FontSize="16"
+                                 FontFamily="Burkhan"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Description -->
+                <Frame Grid.Row="1"
+                   BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="25"
+                   HasShadow="True"
+                   BorderColor="#E0E0E0">
+
+                    <StackLayout Spacing="15">
+                        <Label Text="NOTRE MISSION"
+                           TextColor="#008080"
+                           FontSize="20"
+                                 FontFamily="Ralgine"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="MyStor a été conçu par deux ingénieurs passionnés pour simplifier la gestion des produits au sein des petites et moyennes entreprises. Notre objectif est d’offrir une solution intuitive permettant d’ajouter, Consulter, Modifier, Rechercher et supprimer les données de manière rapide, fiable et accessible à tous."
+                           TextColor="#333333"
+                           FontSize="14"
+                             FontFamily="Ralgine"
+                           LineBreakMode="WordWrap"/>
+
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="#E0E0E0"
+                             Margin="0,10,0,10"/>
+
+                        <Label Text="IMPACT SUR LA PRODUCTIVITÉ"
+                           TextColor="#008080"
+                           FontSize="18"
+                                 FontFamily="Ralgine"
+                           FontAttributes="Bold"/>
+
+                        <StackLayout Spacing="8">
+                            <StackLayout Orientation="Horizontal" Spacing="10">
+                            <Label Text="✓" TextColor="#20B2AA"  FontFamily="Ralgine" FontSize="14"/>
+                            <Label Text="Réduction de 70% du temps de recherche d'articles"  FontFamily="Ralgine"
+                                   TextColor="#333" FontSize="13"/>
+                            </StackLayout>
+
+                            <StackLayout Orientation="Horizontal" Spacing="10">
+                            <Label Text="✓" TextColor="#20B2AA"  FontFamily="Ralgine" FontSize="14"/>
+                            <Label Text="Élimination des erreurs de saisie manuelle"  FontFamily="Ralgine"
+                                   TextColor="#333" FontSize="13"/>
+                            </StackLayout>                         
+
+                            <StackLayout Orientation="Horizontal" Spacing="10">
+                            <Label Text="✓" TextColor="#20B2AA"   FontFamily="Ralgine" FontSize="14"/>
+                            <Label   FontFamily="Ralgine" Text="Recherche en temps réel des articles"
+                                   TextColor="#333" FontSize="13"/>
+                            </StackLayout>
+                        </StackLayout>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Équipe de développement -->
+                <Frame Grid.Row="2"
+                   BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="25"
+                   HasShadow="True"
+                   BorderColor="#E0E0E0">
+
+                    <StackLayout Spacing="15">
+                        <Label Text="ÉQUIPE DE DÉVELOPPEMENT"
+                           TextColor="#008080"
+                           FontSize="20"
+                                 FontFamily="Ralgine"
+                           FontAttributes="Bold"/>
+
+                        <Label Text="Ce système innovant a été développé par deux ingénieurs talentueux qui ont combiné leur expertise pour créer une solution complète de gestion de stock :"
+                           TextColor="#333333"   FontFamily="Ralgine"
+                           FontSize="14"/>
+
+                        <!-- Ingénieur 1 - Ir. Naby (NKE) -->
+                        <Frame BackgroundColor="#F0F8FF"
+                           CornerRadius="10"
+                           Padding="15"
+                           BorderColor="#B2EBF2">
+
+                            <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="15">
+
+                                <!-- Icône et photo -->
+                                <StackLayout Grid.Column="0"
+                                         VerticalOptions="Center">
+                                    <Label Text="👨‍🔬"
+                                       FontSize="32"   FontFamily="Ralgine"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Chef de Projet"
+                                       TextColor="#008080"
+                                       FontSize="10"   FontFamily="Ralgine"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+
+                                <!-- Informations -->
+                                <StackLayout Grid.Column="1"
+                                         Spacing="5">
+
+                                <Label Text="IR.KAJILA ESAYA Nabi (NKE)"
+                                       TextColor="#004D4D"
+                                       FontSize="16"   FontFamily="Ralgine"
+                                       FontAttributes="Bold"/>
+
+                                    <Label Text="Ingénieur en Conception des systèmes"
+                                       TextColor="#008080"   FontFamily="Ralgine"
+                                       FontSize="13"/>
+
+                                    <StackLayout Orientation="Horizontal"
+                                             Spacing="8"
+                                             Margin="0,5,0,0">
+                                        <Label Text="📱"
+                                           FontSize="12"/>
+                                    <Label Text="+243 971 157 482"
+                                           TextColor="#333"   FontFamily="Ralgine"
+                                           FontSize="12"/>
+                                    </StackLayout>
+
+                                    <StackLayout Orientation="Horizontal"
+                                             Spacing="8">
+                                        <Label Text="✉️"
+                                           FontSize="12"/>
+                                    <Label Text="djey0975@gmail.com"
+                                           TextColor="#333"   FontFamily="Ralgine"
+                                           FontSize="12"/>
+                                    </StackLayout>
+
+                                <Label Text="Concepteur de systèmes d'information et dev mobile, spécialisé dans l’architecture logicielle, l’analyse des besoins métiers et l’optimisation des processus opérationnels."
+                                       TextColor="#666"
+                                       FontSize="11"   FontFamily="Ralgine"
+                                       LineBreakMode="WordWrap"
+                                       Margin="0,5,0,0"/>
+
+                            </StackLayout>
+                            </Grid>
+                        </Frame>
+
+                        <!-- Ingénieur 2 - Emile Le Grand -->
+                        <Frame BackgroundColor="#F0F8FF"
+                           CornerRadius="10"
+                           Padding="15"
+                           BorderColor="#B2EBF2">
+
+                            <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="15">
+
+                                <!-- Icône et photo -->
+                                <StackLayout Grid.Column="0"
+                                         VerticalOptions="Center">
+                                    <Label Text="👨‍💻"
+                                       FontSize="32"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Lead Développeur"
+                                       TextColor="#008080"
+                                       FontSize="10"   FontFamily="Ralgine"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+
+                                <!-- Informations -->
+                                <StackLayout Grid.Column="1"
+                                         Spacing="5">
+
+                                    <Label Text="Ir. OTSHUDI Emile Le Grand"
+                                       TextColor="#004D4D"
+                                       FontSize="16"   FontFamily="Ralgine"
+                                       FontAttributes="Bold"/>
+
+                                    <Label Text="Ingénieur En conception des systèmes"
+                                       TextColor="#008080"  FontFamily="Ralgine"
+                                       FontSize="13"/>
+
+                                    <StackLayout Orientation="Horizontal"
+                                             Spacing="8"
+                                             Margin="0,5,0,0">
+                                        <Label Text="📱"
+                                           FontSize="12"/>
+                                        <Label Text="+243 818 377 300"
+                                           TextColor="#333"  FontFamily="Ralgine"
+                                           FontSize="12"/>
+                                    </StackLayout>
+
+                                    <StackLayout Orientation="Horizontal"
+                                             Spacing="8">
+                                        <Label Text="✉️"
+                                           FontSize="12"/>
+                                        <Label Text="chroniquesdev@gmail.com"
+                                           TextColor="#333"   FontFamily="Ralgine"
+                                           FontSize="12"/>
+                                    </StackLayout>
+
+                                    <Label Text="Expert en développement d'applications mobiles multiplateformes, UX/UI design et bases de données. Passionné par la création de solutions logicielles intuitives."
+                                       TextColor="#666"
+                                       FontSize="11"   FontFamily="Ralgine"
+                                       LineBreakMode="WordWrap"
+                                       Margin="0,5,0,0"/>
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+
+                        <BoxView HeightRequest="1"
+                             BackgroundColor="#E0E0E0"
+                             Margin="0,5,0,0"/>
+
+                        <Label Text="Ensemble, ils ont créé MyStor en combinant expertise technique et vision innovante pour répondre aux besoins spécifiques de la gestion."
+                           TextColor="#666"
+                           FontSize="12"   FontFamily="Ralgine"
+                        
+                           HorizontalTextAlignment="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Caractéristiques techniques -->
+                <Frame Grid.Row="3"
+                   BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="25"
+                   HasShadow="True"
+                   BorderColor="#E0E0E0">
+
+                    <StackLayout Spacing="15">
+                        <Label Text="CARACTÉRISTIQUES TECHNIQUES"
+                           TextColor="#008080"
+                           FontSize="20"
+                                 FontFamily="Ralgine"
+                           FontAttributes="Bold"/>
+
+                        <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="15"
+                          RowSpacing="10">
+
+                            <Frame Grid.Row="0" Grid.Column="0"
+                               BackgroundColor="#F8FDFF"
+                               CornerRadius="8"
+                               Padding="12">
+                                <StackLayout Spacing="5" 
+                                         HorizontalOptions="Center">
+                                    <Label Text="📱"
+                                       FontSize="18"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text=".NET MAUI"
+                                       TextColor="#008080"
+                                       FontSize="13"  FontFamily="Ralgine"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Multiplateforme"
+                                       TextColor="#666"
+                                       FontSize="11"  FontFamily="Ralgine"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame Grid.Row="0" Grid.Column="1"
+                               BackgroundColor="#F8FDFF"
+                               CornerRadius="8"
+                               Padding="12">
+                                <StackLayout Spacing="5" 
+                                         HorizontalOptions="Center">
+                                    <Label Text="🗄️"
+                                       FontSize="18"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="SQLite"
+                                       TextColor="#008080"
+                                       FontSize="13"  FontFamily="Ralgine"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Base de données"
+                                       TextColor="#666"
+                                       FontSize="11"  FontFamily="Ralgine"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame Grid.Row="1" Grid.Column="0"
+                               BackgroundColor="#F8FDFF"
+                               CornerRadius="8"
+                               Padding="12">
+                                <StackLayout Spacing="5" 
+                                         HorizontalOptions="Center">
+                                    <Label Text="🔒"
+                                       FontSize="18"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Sécurité"
+                                       TextColor="#008080"
+                                       FontSize="13"  FontFamily="Ralgine"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Authentification"
+                                       TextColor="#666"
+                                       FontSize="11"  FontFamily="Ralgine"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame Grid.Row="1" Grid.Column="1"
+                               BackgroundColor="#F8FDFF"
+                               CornerRadius="8"
+                               Padding="12">
+                                <StackLayout Spacing="5" 
+                                         HorizontalOptions="Center">
+                                    <Label Text="📊"
+                                       FontSize="18"
+                                       HorizontalOptions="Center"/>
+                                    
+                                    <Label Text="Statistiques"
+                                       TextColor="#666"
+                                       FontSize="11"  FontFamily="Ralgine"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame Grid.Row="2" Grid.Column="0"
+                               BackgroundColor="#F8FDFF"
+                               CornerRadius="8"
+                               Padding="12">
+                                <StackLayout Spacing="5" 
+                                         HorizontalOptions="Center">
+                                    <Label Text="🔍"
+                                       FontSize="18"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Recherche"
+                                       TextColor="#008080"
+                                       FontSize="13"  FontFamily="Ralgine"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Intelligente"
+                                       TextColor="#666"
+                                       FontSize="11"  FontFamily="Ralgine"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame Grid.Row="2" Grid.Column="1"
+                               BackgroundColor="#F8FDFF"
+                               CornerRadius="8"
+                               Padding="12">
+                                <StackLayout Spacing="5" 
+                                         HorizontalOptions="Center">
+                                    <Label Text="🔄"
+                                       FontSize="18"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Sync"
+                                       TextColor="#008080"
+                                       FontSize="13"  FontFamily="Ralgine"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"/>
+                                    <Label Text="Temps réel"
+                                       TextColor="#666"
+                                       FontSize="11"  FontFamily="Ralgine"
+                                       HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Frame>
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Footer -->
+                <Frame Grid.Row="4"
+                   BackgroundColor="#004D4D"
+                   CornerRadius="12"
+                   Padding="20"
+                   HasShadow="True">
+
+                    <StackLayout Spacing="10"
+                             HorizontalOptions="Center">
+
+                        <Label Text="DÉVELOPPÉ PAR L'ÉQUIPE MYSTOR"
+                           TextColor="#B2EBF2"
+                           FontSize="12"  FontFamily="Ralgine"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                        <StackLayout Orientation="Horizontal"
+                                 Spacing="20"
+                                 HorizontalOptions="Center">
+
+                            <StackLayout Spacing="2"
+                                     HorizontalOptions="Center">
+                            <Label Text="Ir. KAJILA ESAYA Nabi  (NKE)"
+                                   TextColor="White"
+                                   FontSize="11"/>
+                            <Label Text="+243 971 157 482"
+                                   TextColor="#80DEEA"
+                                   FontSize="10"/>
+                            </StackLayout>
+
+                            <BoxView WidthRequest="1"
+                                 HeightRequest="30"
+                                 BackgroundColor="#80DEEA"
+                                 VerticalOptions="Center"/>
+
+                            <StackLayout Spacing="2"
+                                     HorizontalOptions="Center">
+                                <Label Text="Ir. OTSHUDI Emile Le Grand"
+                                   TextColor="White"
+                                   FontSize="11"/>
+                                <Label Text="+243 818 377 300"
+                                   TextColor="#80DEEA"
+                                   FontSize="10"/>
+                            </StackLayout>
+                        </StackLayout>
+
+                        <BoxView HeightRequest="1"
+                             BackgroundColor="#80DEEA"
+                             WidthRequest="250"
+                             HorizontalOptions="Center"/>
+
+                        <StackLayout Orientation="Horizontal"
+                                 Spacing="15"
+                                 HorizontalOptions="Center">
+
+                        <Label Text="📧 djey0975@gmail.com"
+                               TextColor="#B2EBF2"
+                               FontSize="11"/>
+
+                            <BoxView WidthRequest="1"
+                                 HeightRequest="12"
+                                 BackgroundColor="#80DEEA"
+                                 VerticalOptions="Center"/>
+
+                        <Label Text="📧 chroniquesdev@gmail.com"
+                               TextColor="#B2EBF2"
+                               FontSize="11"/>
+                        </StackLayout>
+
+                        <Label Text="© 2024 MyStor Pro - Tous droits réservés • Version 1.0.0"
+                           TextColor="#80DEEA"
+                           FontSize="10"
+                           HorizontalOptions="Center"/>
+
+                        <Label Text="Innovation • Excellence • Productivité"
+                           TextColor="#80DEEA"
+                           FontSize="11"
+                           FontAttributes="Italic"
+                           HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+        </ScrollView>
+
+    </ContentPage>

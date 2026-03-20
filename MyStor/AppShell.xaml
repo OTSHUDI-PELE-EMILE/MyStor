@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MyStor.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MyStor"
+    Title="MyStor"
+      Background="#48D1CC" 
+    FlyoutBackgroundColor="#48D1CC">
+    <!-- Style global pour la NavigationBar -->
+    <Shell.Resources>
+        <Style TargetType="NavigationPage">
+            <Setter Property="BarBackgroundColor" Value="#008080" />
+            <Setter Property="BarTextColor" Value="White" />
+        </Style>
+
+        <Style TargetType="Shell">
+            <Setter Property="Shell.BackgroundColor" Value="#008080" />
+            <Setter Property="Shell.ForegroundColor" Value="White" />
+            <Setter Property="Shell.TitleColor" Value="White" />
+            <Setter Property="Shell.DisabledColor" Value="#008080" />
+            <Setter Property="Shell.UnselectedColor" Value="#008080" />
+            <Setter Property="Shell.TabBarBackgroundColor" Value="#008080" />
+            <Setter Property="Shell.TabBarForegroundColor" Value="White" />
+            <Setter Property="Shell.TabBarTitleColor" Value="White" />
+            <Setter Property="Shell.TabBarUnselectedColor" Value="#CCCCCC" />
+        </Style>
+    </Shell.Resources>
+
+
+    <!-- Flyout Header -->
+        <Shell.FlyoutHeader>
+            <StackLayout BackgroundColor="#008080" 
+                     HeightRequest="150">
+                <StackLayout Padding="20,40,20,20" 
+                         Spacing="10">
+                    
+                <Image Source="storee.png" 
+     HeightRequest="80" 
+     Aspect="AspectFit"
+     HorizontalOptions="Center"
+     VerticalOptions="Center"
+     x:Name="LogoImage" />
+             
+                    <Label Text="Votre Store intelligent"
+                       TextColor="#E0F7FA"
+                       FontSize="14" FontFamily="Burkhan"
+                       HorizontalOptions="Center"/>
+                </StackLayout>
+            </StackLayout>
+        </Shell.FlyoutHeader>
+
+        <!-- Flyout Footer -->
+        <Shell.FlyoutFooter>
+            <StackLayout BackgroundColor="#004D4D" 
+                     HeightRequest="60">
+                <Label Text="Version 1.0.0"
+                   TextColor="#B2EBF2"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+            </StackLayout>
+        </Shell.FlyoutFooter>
+
+        <!-- Menu Items directement dans Shell -->
+        <!-- Produits -->
+        <FlyoutItem Title="Acceuil" 
+                Icon="acceuil.png">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" 
+                      Route="ProduitsPage" />
+        </FlyoutItem>
+
+        <!-- Utilisateurs -->
+        <FlyoutItem Title="Produits" 
+                Icon="prodd.png">
+        <ShellContent ContentTemplate="{DataTemplate local:AfficherProduits}" 
+                      Route="UtilisateursPage" />
+        </FlyoutItem>
+
+        <!-- À propos -->
+        <FlyoutItem Title="Utilisateurs" 
+                Icon="userr.png">
+        <ShellContent ContentTemplate="{DataTemplate local:AfficherUser}" 
+                      Route="AProposPage" />
+        </FlyoutItem>
+
+    <FlyoutItem Title="À propos" 
+         Icon="about.png">
+        <ShellContent ContentTemplate="{DataTemplate local:ApproposPage}" 
+               Route="AProposPag" />
+    </FlyoutItem>
+
+    <!-- Guide -->   
+    
+
+        <MenuItem Text="Déconnexion"
+              IconImageSource="logout_icon.png"
+              Command="{Binding LogoutCommand}" />
+
+        <!-- Pages principales (pas dans TabBar si vous voulez le menu tiroir) -->
+        <!-- Page d'accueil -->
+        <FlyoutItem Title="Accueil" 
+                Icon="acceuil.png"
+                IsVisible="False">
+            <!-- Caché du menu mais accessible par navigation -->
+            <ShellContent 
+            Title="Accueil"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+        </FlyoutItem>
+
+        <!-- Page boutique -->
+        <FlyoutItem Title="Boutique" 
+                Icon="acceuil.png"
+                IsVisible="False">
+            <!-- Caché du menu mais accessible par navigation -->
+            <ShellContent 
+            Title="Boutique"
+            ContentTemplate="{DataTemplate local:AffichageStore}"
+            Route="AffichageStore" />
+        </FlyoutItem>
+
+    </Shell>

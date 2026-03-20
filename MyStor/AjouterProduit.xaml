@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyStor.AjouterProduit"        
+             Title="Ajouter un Produit"
+             BackgroundColor="#F5F5F5">
+
+        <ScrollView>
+            <StackLayout Spacing="20" Padding="20">
+
+                <!-- En-tête -->
+                <Frame BackgroundColor="#008080"
+                   CornerRadius="15"
+                   Padding="20"
+                   HasShadow="True">
+                    <StackLayout Spacing="10">
+                        <Label Text="➕ Nouveau Produit"
+                           TextColor="White"
+                           FontSize="24"  FontFamily="Burkhan"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                        <Label Text="Remplissez tous les champs requis"
+                           TextColor="#E0F7FA"
+                           FontSize="14"
+                           HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Formulaire -->
+                <Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="25"
+                   HasShadow="True">
+
+                    <StackLayout Spacing="20">
+
+                        <!-- Item Name (Obligatoire) -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Item Name *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryItemName"
+                                   Placeholder="Ex: 29100001651"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                         TextColor="Teal"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnItemNameChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelItemNameError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Attempts Name (Optionnel) -->
+                        <StackLayout Spacing="5">
+                            <StackLayout Orientation="Horizontal" Spacing="5">
+                                <Label Text="Attempts Name"
+                                   TextColor="#666"
+                                   FontSize="16"/>
+                                <Label Text="(optionnel)"
+                                   TextColor="#999"
+                                   FontSize="12"
+                                   VerticalOptions="Center"/>
+                            </StackLayout>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryAttemptsName"
+                                   Placeholder="Ex: 4110000997402"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                         TextColor="Teal"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnAttemptsNameChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelAttemptsNameError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Specification -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Specification *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Editor x:Name="EditorSpecification"
+                                    Placeholder="Description du produit..."
+                                    PlaceholderColor="#999"
+                                    FontSize="16"
+                                    AutoSize="TextChanges"
+                                          TextColor="Teal"
+                                    MinimumHeightRequest="100"
+                                    BackgroundColor="Transparent"
+                                    TextChanged="OnSpecificationChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelSpecificationError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Location -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Location *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryLocation"
+                                   Placeholder="Ex: 38GH, 31.2B"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                         TextColor="Teal"
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnLocationChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelLocationError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Secteur -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Secteur *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                                <Frame Grid.Column="0"
+                                   BackgroundColor="#F8F8F8"
+                                   CornerRadius="10"
+                                   Padding="0"
+                                   BorderColor="#E0E0E0">
+                                    <Entry x:Name="EntrySecteur"
+                                       Placeholder="Numéro de secteur"
+                                       PlaceholderColor="#999"
+                                       FontSize="16"
+                                           TextColor="Teal"
+                                       Keyboard="Numeric"
+                                       BackgroundColor="Transparent"
+                                       TextChanged="OnSecteurChanged"/>
+                                </Frame>
+                                <Picker Grid.Column="1"
+                                    x:Name="PickerSecteur"
+                                    Title="Sélectionner..."
+                                    FontSize="16"
+                                          TextColor="Teal"
+                                    SelectedIndexChanged="OnSecteurSelected">
+                                    <Picker.Items>
+                                        <x:String>Secteur 1</x:String>
+                                        <x:String>Secteur 2</x:String>
+                                        <x:String>Secteur 3</x:String>
+                                        <x:String>Secteur 4</x:String>
+                                        <x:String>Secteur 5</x:String>
+                                        <x:String>Secteur 6</x:String>
+                                        <x:String>Secteur 7</x:String>
+                                        <x:String>Secteur 8</x:String>
+                                        <x:String>Secteur 9</x:String>  
+                                </Picker.Items>
+                                </Picker>
+                            </Grid>
+                            <Label x:Name="LabelSecteurError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Boutons -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,10">
+                            <Button Grid.Column="0"
+                                Text="Annuler"
+                                BackgroundColor="#FF6B6B"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="50"
+                                FontSize="16"
+                                Clicked="OnAnnulerClicked"/>
+
+                            <Button Grid.Column="1"
+                                x:Name="BtnAjouter"
+                                Text="Ajouter"
+                                BackgroundColor="#008080"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="50"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                Clicked="OnAjouterClicked"
+                                IsEnabled="False"/>
+                        </Grid>
+
+                    </StackLayout>
+                </Frame>
+
+                <!-- Indicateur de chargement -->
+                <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#008080"
+                               IsRunning="False"
+                               IsVisible="False"
+                               HorizontalOptions="Center"/>
+
+                <!-- Message de confirmation -->
+                <Label x:Name="LabelMessage"
+                   Text=""
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   IsVisible="False"/>
+
+            </StackLayout>
+        </ScrollView>
+
+    </ContentPage>

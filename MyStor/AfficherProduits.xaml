@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MyStor"
+             x:Class="MyStor.AfficherProduits"         
+             Title="Gestion des Produits"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- En-tête avec recherche et bouton ajout -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#008080"
+               CornerRadius="0"
+               Padding="15"
+               HasShadow="True">
+
+            <Grid ColumnDefinitions="*,Auto"
+                  RowDefinitions="Auto,Auto"
+                  RowSpacing="10">
+
+                <!-- Titre -->
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="Gestion des Produits"
+                       TextColor="White"
+                       FontSize="24"
+                         FontFamily="Burkhan"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"/>
+
+                <!-- Bouton Ajouter -->
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="+"
+                        FontSize="24"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        BackgroundColor="#20B2AA"
+                        TextColor="White"
+                        Command="{Binding AjouterProduitCommand}"
+                        VerticalOptions="Center"/>
+
+                <!-- Barre de recherche simplifiée -->
+                <Frame Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                       BackgroundColor="White"
+                       CornerRadius="25"
+                       Padding="0"
+                       HasShadow="False">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Label Grid.Column="0"
+                               Text="🔍"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"
+                               Margin="15,0"/>
+
+                        <Entry Grid.Column="1"
+                               Placeholder="5 derniers chiffres..."
+                               Text="{Binding RechercheText}"
+                               ClearButtonVisibility="WhileEditing"
+                               FontSize="14"
+                               TextColor="Teal"
+                               PlaceholderColor="#999"
+                               BackgroundColor="Transparent"
+                               Margin="0,0,10,0"
+                               Keyboard="Numeric"/>
+
+                        <Button Grid.Column="2"
+                                Text="❌"
+                                TextColor="#FF6B6B"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                FontSize="16"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                Margin="0,0,5,0"
+                                Command="{Binding EffacerRechercheCommand}"/>
+                    </Grid>
+                </Frame>
+            </Grid>
+        </Frame>
+
+        <!-- Liste des produits -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RafraichirCommand}">
+
+            <CollectionView ItemsSource="{Binding ProduitsFiltres}"
+                            SelectionMode="None"
+                            EmptyView="{Binding EmptyViewMessage}">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                     Span="2"
+                                     VerticalItemSpacing="10"
+                                     HorizontalItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15"
+                               CornerRadius="12"
+                               BackgroundColor="White"
+                               HasShadow="True"
+                               BorderColor="#008080">
+
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                                  ColumnDefinitions="*,Auto"
+                                  RowSpacing="8">
+
+                                <!-- Header avec ID -->
+                                <Frame Grid.Row="0" Grid.ColumnSpan="2"
+                                       BackgroundColor="#F0F8FF"
+                                       CornerRadius="8"
+                                       Padding="10,5"
+                                       HasShadow="False">
+                                    <Label Text="{Binding Id, StringFormat='ID: #{0}'}"
+                                           TextColor="#008080"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"/>
+                                </Frame>
+
+                                <!-- Item_Name -->
+                                <StackLayout Grid.Row="1" Grid.ColumnSpan="2"
+                                             Orientation="Horizontal"
+                                             Spacing="5">
+                                    <Label Text="Item:"
+                                           TextColor="#666"
+                                           FontSize="12"
+                                           FontAttributes="Bold"/>
+                                    <Label Text="{Binding Item_Name}"
+                                           TextColor="#008080"
+                                           FontSize="14"
+                                           FontAttributes="Bold"/>
+                                </StackLayout>
+
+                                <!-- Attempts_Name -->
+                                <StackLayout Grid.Row="2" Grid.ColumnSpan="2"
+                                             Orientation="Horizontal"
+                                             Spacing="5">
+                                    <Label Text="Attempts:"
+                                           TextColor="#666"
+                                           FontSize="12"/>
+                                    <Label Text="{Binding Attempts_Name, StringFormat='{0}'}"
+                                           TextColor="{Binding AttemptsColor}"
+                                           FontSize="13"
+                                           FontAttributes="Italic"/>
+                                </StackLayout>
+
+                                <!-- Specification -->
+                                <Label Grid.Row="3" Grid.ColumnSpan="2"
+                                       Text="{Binding Specification}"
+                                       TextColor="#333"
+                                       FontSize="12"
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="2"/>
+
+                                <!-- Footer avec Location et Secteur -->
+                                <Grid Grid.Row="4" Grid.ColumnSpan="2"
+                                      ColumnDefinitions="*,*">
+
+                                    <StackLayout Grid.Column="0"
+                                                 Orientation="Horizontal"
+                                                 Spacing="5">
+                                        <Label Text="📍"
+                                               FontSize="12"/>
+                                        <Label Text="{Binding LOCATION}"
+                                               TextColor="#20B2AA"
+                                               FontSize="12"
+                                               FontAttributes="Bold"/>
+                                    </StackLayout>
+
+                                    <StackLayout Grid.Column="1"
+                                                 Orientation="Horizontal"
+                                                 Spacing="5"
+                                                 HorizontalOptions="End">
+                                        <Label Text="Secteur:"
+                                               TextColor="#666"
+                                               FontSize="11"/>
+                                        <Label Text="{Binding Secteur}"
+                                               TextColor="#008080"
+                                               FontSize="12"
+                                               FontAttributes="Bold"/>
+                                    </StackLayout>
+                                </Grid>
+
+                                <!-- Boutons Modifier/Supprimer -->
+                                <Grid Grid.Row="5" Grid.ColumnSpan="2"
+                                      ColumnDefinitions="*,*"
+                                      Margin="0,10,0,0">
+
+                                    <Button Grid.Column="0"
+                                            Text="✏️"
+                                            CornerRadius="8"
+                                            BackgroundColor="#20B2AA"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            HeightRequest="35"
+                                            Margin="0,0,5,0"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:AfficherProduits}}, Path=BindingContext.ModifierProduitCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <Button Grid.Column="1"
+                                            Text="🗑️"
+                                            CornerRadius="8"
+                                            BackgroundColor="#FF6B6B"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            HeightRequest="35"
+                                            Margin="5,0,0,0"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:AfficherProduits}}, Path=BindingContext.SupprimerProduitCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                </Grid>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Pied de page avec statistiques -->
+        <Frame Grid.Row="2"
+               BackgroundColor="#004D4D"
+               CornerRadius="0"
+               Padding="15"
+               HasShadow="True">
+
+            <Grid ColumnDefinitions="*,*,*">
+                <StackLayout Grid.Column="0"
+                             HorizontalOptions="Center">
+                    <Label Text="{Binding TotalProduits}"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Total Produits"
+                           TextColor="#B2EBF2"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <StackLayout Grid.Column="1"
+                             HorizontalOptions="Center">
+                    <Label Text="{Binding ProduitsFiltresCount}"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Filtrés"
+                           TextColor="#B2EBF2"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <StackLayout Grid.Column="2"
+                             HorizontalOptions="Center">
+                    <Label Text="{Binding Secteur3Count}"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Secteur 3"
+                           TextColor="#B2EBF2"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+            </Grid>
+        </Frame>
+
+    </Grid>
+
+</ContentPage>

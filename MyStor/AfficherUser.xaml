@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyStor.AfficherUser"
+          
+             Title="Gestion des Utilisateurs"
+             BackgroundColor="#F5F5F5">
+
+        <Grid RowDefinitions="Auto,*,Auto">
+
+            <!-- En-tête avec recherche et bouton ajout -->
+            <Frame Grid.Row="0"
+               BackgroundColor="#008080"
+               CornerRadius="0"
+               Padding="15"
+               HasShadow="True">
+
+                <Grid ColumnDefinitions="*,Auto"
+                  RowDefinitions="Auto,Auto"
+                  RowSpacing="10">
+
+                    <!-- Titre -->
+                    <Label Grid.Row="0" Grid.Column="0"
+                       Text="Gestion des Utilisateurs"
+                       TextColor="White"
+                       FontSize="24"
+                             FontFamily="Burkhan"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"/>
+
+                    <!-- Bouton Ajouter -->
+                    <Button Grid.Row="0" Grid.Column="1"
+                        Text="+"
+                        FontSize="24"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        BackgroundColor="#20B2AA"
+                        TextColor="White"
+                        Clicked="OnAjouterUserClicked"
+                        VerticalOptions="Center"/>
+
+                    <!-- Barre de recherche -->
+                    <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                      ColumnDefinitions="*,Auto">
+
+                        <Frame Grid.Column="0"
+                           BackgroundColor="White"
+                           CornerRadius="25"
+                           Padding="0"
+                           HasShadow="False">
+
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Label Grid.Column="0"
+                                   Text="🔍"
+                                   FontSize="16"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Margin="15,0"/>
+
+                                <Entry Grid.Column="1"
+                                   Placeholder="Rechercher par nom, postnom ou rôle..."
+                                   x:Name="EntryRecherche"
+                                   TextChanged="OnRechercheChanged"
+                                   ClearButtonVisibility="WhileEditing"
+                                   FontSize="14"
+                                   TextColor="Teal"
+                                   PlaceholderColor="#999"
+                                   BackgroundColor="Transparent"
+                                   Margin="0,0,10,0"/>
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                </Grid>
+            </Frame>
+
+            <!-- Liste des utilisateurs -->
+            <RefreshView Grid.Row="1"
+                     x:Name="RefreshViewUsers"
+                     IsRefreshing="False"
+                     Refreshing="OnRefreshing">
+
+                <CollectionView x:Name="CollectionViewUsers"
+                            SelectionMode="None"
+                            EmptyView="Aucun utilisateur trouvé">
+
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                     Span="2"
+                                     VerticalItemSpacing="10"
+                                     HorizontalItemSpacing="10"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="15"
+                               CornerRadius="12"
+                               BackgroundColor="White"
+                               HasShadow="True"
+                               BorderColor="#008080">
+
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                                  ColumnDefinitions="*,Auto"
+                                  RowSpacing="8">
+
+                                    <!-- Header avec ID -->
+                                    <Frame Grid.Row="0" Grid.ColumnSpan="2"
+                                       BackgroundColor="#F0F8FF"
+                                       CornerRadius="8"
+                                       Padding="10,5"
+                                       HasShadow="False">
+                                        <Label Text="{Binding Id, StringFormat='ID: #{0}'}"
+                                           TextColor="#008080"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"/>
+                                    </Frame>
+
+                                    <!-- Nom Complet -->
+                                    <StackLayout Grid.Row="1" Grid.ColumnSpan="2"
+                                             Orientation="Horizontal"
+                                             Spacing="5">
+                                        <Label Text="Nom:"
+                                           TextColor="#666"
+                                           FontSize="12"
+                                           FontAttributes="Bold"/>
+                                        <Label Text="{Binding NomComplet}"
+                                           TextColor="#008080"
+                                           FontSize="14"
+                                           FontAttributes="Bold"/>
+                                    </StackLayout>
+
+                                    <!-- Rôle avec couleur -->
+                                    <StackLayout Grid.Row="2" Grid.ColumnSpan="2"
+                                             Orientation="Horizontal"
+                                             Spacing="5">
+                                        <Label Text="Rôle:"
+                                           TextColor="#666"
+                                           FontSize="12"/>
+                                        <Label Text="{Binding Role}"
+                                           TextColor="{Binding RoleColor}"
+                                           FontSize="13"
+                                           FontAttributes="Italic"/>
+                                    </StackLayout>
+
+                                    <!-- Sexe -->
+                                    <StackLayout Grid.Row="3" Grid.ColumnSpan="2"
+                                             Orientation="Horizontal"
+                                             Spacing="5">
+                                        <Label Text="Sexe:"
+                                           TextColor="#666"
+                                           FontSize="12"/>
+                                        <Label Text="{Binding Sexe}"
+                                           TextColor="#333"
+                                           FontSize="12"/>
+                                    </StackLayout>
+
+                                    <!-- Prénom (optionnel) -->
+                                    <Label Grid.Row="4" Grid.ColumnSpan="2"
+                                       Text="{Binding PrenomDisplay}"
+                                       TextColor="#666"
+                                       FontSize="11"
+                                     
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="2"/>
+
+                                    <!-- Boutons Modifier/Supprimer -->
+                                    <Grid Grid.Row="5" Grid.ColumnSpan="2"
+                                      ColumnDefinitions="*,*"
+                                      Margin="0,10,0,0">
+
+                                        <Button Grid.Column="0"
+                                            Text="✏️ Modifier"
+                                            CornerRadius="8"
+                                            BackgroundColor="#20B2AA"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            HeightRequest="35"
+                                            Margin="0,0,5,0"
+                                            Clicked="OnModifierClicked"
+                                            CommandParameter="{Binding .}"/>
+
+                                        <Button Grid.Column="1"
+                                            Text="🗑️ Supprimer"
+                                            CornerRadius="8"
+                                            BackgroundColor="#FF6B6B"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            HeightRequest="35"
+                                            Margin="5,0,0,0"
+                                            Clicked="OnSupprimerClicked"
+                                            CommandParameter="{Binding .}"/>
+                                    </Grid>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+            <!-- Pied de page avec statistiques -->
+            <Frame Grid.Row="2"
+               BackgroundColor="#004D4D"
+               CornerRadius="0"
+               Padding="15"
+               HasShadow="True">
+
+                <Grid ColumnDefinitions="*,*,*">
+                    <StackLayout Grid.Column="0"
+                             HorizontalOptions="Center">
+                        <Label x:Name="LabelTotalUsers"
+                           Text="0"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                        <Label Text="Total Utilisateurs"
+                           TextColor="#B2EBF2"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                    </StackLayout>
+
+                    <StackLayout Grid.Column="1"
+                             HorizontalOptions="Center">
+                        <Label x:Name="LabelAdmins"
+                           Text="0"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                        <Label Text="Administrateurs"
+                           TextColor="#B2EBF2"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                    </StackLayout>
+
+                    <StackLayout Grid.Column="2"
+                             HorizontalOptions="Center">
+                        <Label x:Name="LabelUsers"
+                           Text="0"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                        <Label Text="Utilisateurs"
+                           TextColor="#B2EBF2"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Grid>
+            </Frame>
+
+        </Grid>
+
+    </ContentPage>

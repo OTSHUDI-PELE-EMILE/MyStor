@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyStor.AffichageStore"
+             Title="AffichageStore"    
+             BackgroundColor="#FAFAFA">
+
+        <ContentPage.ToolbarItems>
+            <ToolbarItem Text="☰" 
+                     Clicked="OnMenuClicked" />
+        </ContentPage.ToolbarItems>
+
+        <Grid>
+            <ScrollView>
+                <StackLayout Padding="20" Spacing="20">
+
+                    <!-- En-tête -->
+                    <Frame BackgroundColor="#008080"
+                       CornerRadius="15"
+                       Padding="20"
+                       HasShadow="True">
+                        <StackLayout Spacing="10">
+                            <Label Text="Tableau de Bord MyStor"
+                               TextColor="White"
+                               FontSize="24"    FontFamily="Burkhan"
+                               FontAttributes="Bold"/>
+                            <Label Text="Gestion intelligente de votre inventaire"
+                               TextColor="#E0F7FA"
+                                     FontFamily="Ralgine"
+
+                               FontSize="16"/>
+                        </StackLayout>
+                    </Frame>
+
+                    <!-- Statistiques en temps réel -->
+                    <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="*,*"
+                      RowSpacing="15"
+                      ColumnSpacing="15">
+
+                        <!-- Carte 1 : Produits -->
+                        <Frame BackgroundColor="White"
+                           CornerRadius="12"
+                           HasShadow="True"
+                           Padding="15">
+                            <StackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                                <Label x:Name="LabelProduitsCount"
+                                   Text="0"
+                                   TextColor="#008080"
+                                   FontSize="32"
+                                         FontFamily="Burkhan"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                                <Label Text="Produits"
+                                   TextColor="#666"
+                                   FontSize="14"
+                                   HorizontalOptions="Center"/>
+                            </StackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnProduitsTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+
+                        <!-- Carte 2 : Utilisateurs -->
+                        <Frame BackgroundColor="White"
+                           CornerRadius="12"
+                           HasShadow="True"
+                           Padding="15"
+                           Grid.Column="1">
+                            <StackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                                <Label x:Name="LabelUsersCount"
+                                   Text="0"
+                                   TextColor="#008080"
+                                   FontSize="32"
+                                         FontFamily="Burkhan"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                                <Label Text="Utilisateurs"
+                                   TextColor="#666"
+                                   FontSize="14"
+                                   HorizontalOptions="Center"/>
+                            </StackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnUtilisateursTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+
+                        <!-- Carte 3 : Ajouter Produit -->
+                        <Frame BackgroundColor="White"
+                           CornerRadius="12"
+                           HasShadow="True"
+                           Padding="15"
+                           Grid.Row="1">
+                            <StackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                                <Label Text="+"
+                                   TextColor="#20B2AA"
+                                   FontSize="32"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                                <Label Text="Ajouter Produit"
+                                   TextColor="#666"
+                                   FontSize="14"
+                                   HorizontalOptions="Center"/>
+                            </StackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAjouterProduitTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+
+                        <!-- Carte 4 : Ajouter Utilisateur -->
+                        <Frame BackgroundColor="White"
+                           CornerRadius="12"
+                           HasShadow="True"
+                           Padding="15"
+                           Grid.Row="1"
+                           Grid.Column="1">
+                            <StackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                                <Label Text="+"
+                                   TextColor="#20B2AA"
+                                   FontSize="32"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                                <Label Text="Ajouter Utilisateur"
+                                   TextColor="#666"
+                                   FontSize="14"
+                                   HorizontalOptions="Center"/>
+                            </StackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAjouterUtilisateurTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+                    </Grid>
+
+                    <!-- Actions rapides -->
+                    <Frame BackgroundColor="White"
+                       CornerRadius="12"
+                       HasShadow="True"
+                       Padding="20">
+                        <StackLayout Spacing="15">
+                            <Label Text="Outils système"
+                               TextColor="#008080"
+                               FontSize="18"  FontFamily="Burkhan"
+                               FontAttributes="Bold"/>
+
+                            <Button Text="Statistiques Base de Données" 
+                                Clicked="OnAfficherCheminBDClicked"
+                                BackgroundColor="#48D1CC"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="50"/>
+
+                            <Button Text="À Propos de MyStor"
+                                BackgroundColor="#20B2AA"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="50"
+                                Clicked="OnAProposClicked"/>
+
+                            <Button Text="Acualiser les Données"
+                                BackgroundColor="#008080"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="50"
+                                Clicked="OnRafraichirClicked"/>
+                        </StackLayout>
+                    </Frame>
+
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+
+    </ContentPage>

@@ -1,0 +1,302 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyStor.MainPage" 
+             Title="MyStor"
+             Background="#48D1CC">
+        <ContentPage.Resources>
+            <!-- Palette de couleurs Teal -->
+            <Color x:Key="PrimaryTeal">#008080</Color>
+            <Color x:Key="LightTeal">#20B2AA</Color>
+            <Color x:Key="DarkTeal">#006666</Color>
+            <Color x:Key="AccentTeal">#48D1CC</Color>
+            <Color x:Key="BackgroundLight">#F0F8FF</Color>
+
+            <Style TargetType="Label">
+                <Setter Property="FontFamily" Value="OpenSans-Regular" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryTeal}" />
+            </Style>
+
+            <Style x:Key="DancingTitleStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="48" />
+            <Setter Property="FontFamily" Value="Frunch" />
+            <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryTeal}" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="OpenSans-Bold" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="WelcomeMessageStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryTeal}" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="OpenSans-SemiBoldItalic" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="ElegantButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryTeal}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="CornerRadius" Value="25" />
+                <Setter Property="HeightRequest" Value="70" />
+                <Setter Property="FontFamily" Value="OpenSans-Bold" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="WidthRequest" Value="320" />
+                <Setter Property="Padding" Value="25,18" />
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1" />
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource PrimaryTeal}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="0.95" />
+                                    <Setter Property="Opacity" Value="0.9" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource DarkTeal}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style x:Key="FeatureIconStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="36" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="FeatureTextStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="TextColor" Value="{StaticResource DarkTeal}" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="OpenSans-SemiBold" />
+            </Style>
+        </ContentPage.Resources>
+
+        <Grid>
+            <!-- Arrière-plan avec dégradé Teal -->
+            <Grid BackgroundColor="{StaticResource BackgroundLight}">
+                <!-- Dégradé de fond -->
+                <BoxView>
+                    <BoxView.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#E0F7FA" Offset="0" />
+                            <GradientStop Color="#B2EBF2" Offset="0.5" />
+                            <GradientStop Color="#80DEEA" Offset="1" />
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+                </BoxView>
+
+                <!-- Motifs décoratifs abstraits -->
+                <Grid Opacity="0.08">
+                    <!-- Cercle 1 -->
+                    <Ellipse WidthRequest="180" 
+                         HeightRequest="180"
+                         HorizontalOptions="Start"
+                         VerticalOptions="Start"
+                         TranslationX="-70"
+                         TranslationY="-70">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush Center="0.3,0.3" Radius="0.8">
+                                <GradientStop Color="{StaticResource AccentTeal}" Offset="0" />
+                                <GradientStop Color="{StaticResource LightTeal}" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <!-- Cercle 2 -->
+                    <Ellipse WidthRequest="150" 
+                         HeightRequest="150"
+                         HorizontalOptions="End"
+                         VerticalOptions="Start"
+                         TranslationX="50"
+                         TranslationY="100">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush Center="0.7,0.3" Radius="0.7">
+                                <GradientStop Color="{StaticResource LightTeal}" Offset="0" />
+                                <GradientStop Color="{StaticResource PrimaryTeal}" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <!-- Cercle 3 -->
+                    <Ellipse WidthRequest="200" 
+                         HeightRequest="200"
+                         HorizontalOptions="Center"
+                         VerticalOptions="End"
+                         TranslationY="120">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush Center="0.5,0.5" Radius="0.6">
+                                <GradientStop Color="{StaticResource PrimaryTeal}" Offset="0" />
+                                <GradientStop Color="{StaticResource DarkTeal}" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+            </Grid>
+
+            <!-- ScrollView pour le contenu -->
+            <ScrollView>
+                <!-- Contenu principal avec centrage -->
+                <VerticalStackLayout Spacing="25" 
+                                 Padding="30,20"
+                                 VerticalOptions="Center">
+
+                    <!-- Section Logo et Titre -->
+                    <VerticalStackLayout HorizontalOptions="Center" 
+                                     VerticalOptions="Center"
+                                     Spacing="20">
+
+                        <!-- Logo dans un cercle élégant -->
+                        <Frame CornerRadius="100" 
+                           HeightRequest="180" 
+                           WidthRequest="180"
+                           HorizontalOptions="Center"
+                           Padding="0"
+                           BackgroundColor="Transparent"
+                           HasShadow="True"
+                           BorderColor="{StaticResource AccentTeal}"
+                           x:Name="LogoFrame">
+                            <Grid>
+                                <Ellipse WidthRequest="180" 
+                                     HeightRequest="180"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                                    <Ellipse.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="White" Offset="0" />
+                                            <GradientStop Color="#F0F8FF" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+
+                                <Image Source="storee.png" 
+                                   HeightRequest="140" 
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   x:Name="LogoImage" />
+                            </Grid>
+                        </Frame>
+
+                        <!-- Titre avec animation -->
+                        <Label x:Name="DancingTitle"
+                           Text="MyStor"
+                               FontFamily="Frunch"
+                           Style="{StaticResource DancingTitleStyle}" />
+
+                        <!-- Message de bienvenue principal -->
+                        <Label x:Name="DancingMessage"
+                           Text="Bienvenue dans notre univers d'excellence"
+                                 FontFamily="Burkhan"
+                           Style="{StaticResource WelcomeMessageStyle}"
+                           LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+
+                    <!-- Section Valeurs -->
+                    <VerticalStackLayout HorizontalOptions="Center" 
+                                     VerticalOptions="Center"
+                                     Spacing="20"
+                                     Margin="0,10,0,0">
+
+                        <!-- Features en ligne -->
+                        <Grid ColumnDefinitions="*,*,*" 
+                          ColumnSpacing="30"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center"
+                          x:Name="FeaturesGrid">
+
+                            <!-- Valeur 1 -->
+                            <VerticalStackLayout Grid.Column="0" 
+                                             HorizontalOptions="Center"
+                                             Spacing="8"
+                                             WidthRequest="100"
+                                             x:Name="Feature1">
+                                <Label Text="💝" 
+                                   Style="{StaticResource FeatureIconStyle}"
+                                   x:Name="Icon1" />
+                                <Label Text="Satisfaction Client" 
+                                   Style="{StaticResource FeatureTextStyle}" 
+                                   LineBreakMode="WordWrap"
+                                         FontFamily="Ralgine"
+                                   HorizontalTextAlignment="Center"
+                                   x:Name="Text1" />
+                            </VerticalStackLayout>
+
+                            <!-- Valeur 2 -->
+                            <VerticalStackLayout Grid.Column="1" 
+                                             HorizontalOptions="Center"
+                                             Spacing="8"
+                                             WidthRequest="100"
+                                             x:Name="Feature2">
+                                <Label Text="⭐" 
+                                   Style="{StaticResource FeatureIconStyle}"
+                                   x:Name="Icon2" />
+                                <Label Text="Excellence" 
+                                   Style="{StaticResource FeatureTextStyle}" 
+                                   LineBreakMode="WordWrap"
+                                         FontFamily="Ralgine"
+                                   HorizontalTextAlignment="Center"
+                                   x:Name="Text2" />
+                            </VerticalStackLayout>
+
+                            <!-- Valeur 3 -->
+                            <VerticalStackLayout Grid.Column="2" 
+                                             HorizontalOptions="Center"
+                                             Spacing="8"
+                                             WidthRequest="100"
+                                             x:Name="Feature3">
+                                <Label Text="🤝" 
+                                   Style="{StaticResource FeatureIconStyle}"
+                                   x:Name="Icon3" />
+                                <Label Text="Confiance" 
+                                   Style="{StaticResource FeatureTextStyle}" 
+                                   LineBreakMode="WordWrap"
+                                         FontFamily="Ralgine"
+                                   HorizontalTextAlignment="Center"
+                                   x:Name="Text3" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Bouton d'ouverture élégant -->
+                    <VerticalStackLayout HorizontalOptions="Center" 
+                                     VerticalOptions="Center"
+                                     Spacing="10"
+                                     Margin="0,20,0,0">
+
+                        <Button x:Name="OpenStoreButton"
+                            Text="DEMARRER"
+                            Style="{StaticResource ElegantButtonStyle}"
+                            Clicked="OpenStoreClicked" />
+
+                        <Label Text="Commencez votre voyage vers l'excellence"
+                           FontSize="16"
+                           TextColor="{StaticResource LightTeal}"
+                               
+                           HorizontalTextAlignment="Center"
+                           FontFamily="Ralgine"
+                           x:Name="SubtitleLabel" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Indicateur de chargement -->
+            <ActivityIndicator x:Name="LoadingIndicator"
+                           IsRunning="False"
+                           IsVisible="False"
+                           Color="{StaticResource PrimaryTeal}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Scale="1.5" />
+        </Grid>
+    </ContentPage>

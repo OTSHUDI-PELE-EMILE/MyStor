@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyStor.AjouterUser"
+        
+             Title="Nouvel Utilisateur"
+             BackgroundColor="#F5F5F5">
+
+        <ScrollView>
+            <StackLayout Spacing="20" Padding="20">
+
+                <!-- En-tête -->
+                <Frame BackgroundColor="#008080"
+                   CornerRadius="15"
+                   Padding="20"
+                   HasShadow="True">
+                    <StackLayout Spacing="10">
+                        <Label Text="👤 Nouvel Utilisateur"
+                           TextColor="White"  FontFamily="Burkhan"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                        <Label Text="Créez un compte utilisateur"
+                           TextColor="#E0F7FA"
+                           FontSize="14"
+                           HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Formulaire -->
+                <Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="25"
+                   HasShadow="True">
+
+                    <StackLayout Spacing="20">
+
+                        <!-- Nom -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Nom *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryNom"
+                                   Placeholder="Ex: Jean"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                   TextColor="Teal"
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnNomChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelNomError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Postnom -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Postnom *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryPostnom"
+                                   Placeholder="Ex: Dupont"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                   TextColor="Teal"
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnPostnomChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelPostnomError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Prénom -->
+                        <StackLayout Spacing="5">
+                            <StackLayout Orientation="Horizontal" Spacing="5">
+                                <Label Text="Prénom"
+                                   TextColor="#666"
+                                   FontSize="16"/>
+                                <Label Text="(optionnel)"
+                                   TextColor="#999"
+                                   FontSize="12"
+                                   VerticalOptions="Center"/>
+                            </StackLayout>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryPrenom"
+                                   Placeholder="Ex: Pierre"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                   TextColor="Teal"
+                                   BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+
+                        <!-- Sexe -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Sexe *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                                <RadioButton Grid.Column="0"
+                                         Content="Masculin"
+                                         Value="M"
+                                         GroupName="Sexe"
+                                         CheckedChanged="OnSexeChanged"
+                                         TextColor="#666"/>
+                                <RadioButton Grid.Column="1"
+                                         Content="Féminin"
+                                         Value="F"
+                                         GroupName="Sexe"
+                                         CheckedChanged="OnSexeChanged"
+                                         TextColor="#666"/>
+                            </Grid>
+                            <Label x:Name="LabelSexeError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Rôle -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Rôle *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Picker x:Name="PickerRole"
+                                    Title="Sélectionner un rôle..."
+                                    FontSize="16"
+                                    TextColor="Teal"
+                                    SelectedIndexChanged="OnRoleChanged">
+                                    <Picker.Items>
+                                        <x:String>Utilisateur</x:String>
+                                        <x:String>Administrateur</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Frame>
+                            <Label x:Name="LabelRoleError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Mot de passe -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Mot de passe *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryPassword"
+                                   Placeholder="6 chiffres minimum"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                   TextColor="Teal"
+                                   IsPassword="True"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnPasswordChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelPasswordError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Confirmation mot de passe -->
+                        <StackLayout Spacing="5">
+                            <Label Text="Confirmer mot de passe *"
+                               TextColor="#008080"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+                            <Frame BackgroundColor="#F8F8F8"
+                               CornerRadius="10"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+                                <Entry x:Name="EntryConfirmPassword"
+                                   Placeholder="Retaper le mot de passe"
+                                   PlaceholderColor="#999"
+                                   FontSize="16"
+                                   TextColor="Teal"
+                                   IsPassword="True"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextChanged="OnConfirmPasswordChanged"/>
+                            </Frame>
+                            <Label x:Name="LabelConfirmPasswordError"
+                               Text=""
+                               TextColor="#FF4444"
+                               FontSize="12"
+                               IsVisible="False"/>
+                        </StackLayout>
+
+                        <!-- Informations sur les rôles -->
+                        <Frame BackgroundColor="#F0F8FF"
+                           CornerRadius="8"
+                           Padding="15"
+                           BorderColor="#B0E0E6">
+                            <StackLayout Spacing="5">
+                                <Label Text="ℹ️ Informations sur les rôles :"
+                                   TextColor="#008080"
+                                   FontSize="14"
+                                   FontAttributes="Bold"/>
+                                <Label Text="• Administrateur : Accès complet"
+                                   TextColor="#666"
+                                   FontSize="12"/>
+                                <Label Text="• Utilisateur : Accès limité"
+                                   TextColor="#666"
+                                   FontSize="12"/>
+                                <Label x:Name="LabelAdminInfo"
+                                   Text="⚠️ Un seul administrateur autorisé"
+                                   TextColor="#FF6B6B"
+                                   FontSize="11"
+                                   FontAttributes="Italic"/>
+                            </StackLayout>
+                        </Frame>
+
+                        <!-- Boutons -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,10">
+                            <Button Grid.Column="0"
+                                Text="Annuler"
+                                BackgroundColor="#FF6B6B"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="50"
+                                FontSize="16"
+                                Clicked="OnAnnulerClicked"/>
+
+                            <Button Grid.Column="1"
+                                x:Name="BtnAjouter"
+                                Text="Ajouter"
+                                BackgroundColor="#008080"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="50"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                Clicked="OnAjouterClicked"
+                                IsEnabled="False"/>
+                        </Grid>
+
+                    </StackLayout>
+                </Frame>
+
+                <!-- Indicateur de chargement -->
+                <ActivityIndicator x:Name="LoadingIndicator"
+                               Color="#008080"
+                               IsRunning="False"
+                               IsVisible="False"
+                               HorizontalOptions="Center"/>
+
+                <!-- Message de confirmation -->
+                <Label x:Name="LabelMessage"
+                   Text=""
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   IsVisible="False"/>
+
+            </StackLayout>
+        </ScrollView>
+
+    </ContentPage>
